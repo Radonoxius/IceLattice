@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<system name="$${FILENAME}">
+ <component
+   name="$${FILENAME}"
+   displayName="$${FILENAME}"
+   version="1.0"
+   description=""
+   tags=""
+   categories="System" />
+ <parameter name="bonusData"><![CDATA[bonusData 
+{
+   element d_adapter
+   {
+      datum _sortIndex
+      {
+         value = "2";
+         type = "int";
+      }
+   }
+   element hazard3_core
+   {
+      datum _sortIndex
+      {
+         value = "1";
+         type = "int";
+      }
+   }
+   element hazard3_sys_clk
+   {
+      datum _sortIndex
+      {
+         value = "0";
+         type = "int";
+      }
+   }
+   element i_adapter
+   {
+      datum _sortIndex
+      {
+         value = "3";
+         type = "int";
+      }
+   }
+}
+]]></parameter>
+ <parameter name="clockCrossingAdapter" value="HANDSHAKE" />
+ <parameter name="device" value="5CSXFC6D6F31C6" />
+ <parameter name="deviceFamily" value="Cyclone V" />
+ <parameter name="deviceSpeedGrade" value="6_H6" />
+ <parameter name="fabricMode" value="QSYS" />
+ <parameter name="generateLegacySim" value="false" />
+ <parameter name="generationId" value="0" />
+ <parameter name="globalResetBus" value="false" />
+ <parameter name="hdlLanguage" value="VERILOG" />
+ <parameter name="hideFromIPCatalog" value="false" />
+ <parameter name="lockedInterfaceDefinition" value="" />
+ <parameter name="maxAdditionalLatency" value="1" />
+ <parameter name="projectName" value="" />
+ <parameter name="sopcBorderPoints" value="false" />
+ <parameter name="systemHash" value="0" />
+ <parameter name="testBenchDutName" value="" />
+ <parameter name="timeStamp" value="0" />
+ <parameter name="useTestBenchNamingPattern" value="false" />
+ <instanceScript></instanceScript>
+ <interface name="clk" internal="hazard3_sys_clk.clk_in" type="clock" dir="end" />
+ <interface
+   name="clk_always_on"
+   internal="hazard3_core.clock_always_on"
+   type="clock"
+   dir="end" />
+ <interface
+   name="core_reset"
+   internal="hazard3_sys_clk.clk_in_reset"
+   type="reset"
+   dir="end" />
+ <interface
+   name="data_bus"
+   internal="d_adapter.avalon_out"
+   type="avalon"
+   dir="start" />
+ <interface
+   name="data_bus_reset"
+   internal="d_adapter.reset"
+   type="reset"
+   dir="end" />
+ <interface
+   name="instr_bus"
+   internal="i_adapter.avalon_out"
+   type="avalon"
+   dir="start" />
+ <interface
+   name="instr_bus_reset"
+   internal="i_adapter.reset"
+   type="reset"
+   dir="end" />
+ <interface
+   name="interrupt_soft"
+   internal="hazard3_core.interrupt_soft"
+   type="interrupt"
+   dir="start" />
+ <interface
+   name="interrupt_timer"
+   internal="hazard3_core.interrupt_timer"
+   type="interrupt"
+   dir="start" />
+ <interface
+   name="interrupts_irqs"
+   internal="hazard3_core.interrupts_irqs"
+   type="interrupt"
+   dir="start" />
+ <module name="d_adapter" kind="ahb5_to_avalon_mm" version="1.0" enabled="1">
+  <parameter name="HEXOKAY_VALUE" value="1" />
+ </module>
+ <module name="hazard3_core" kind="hazard3_core" version="1.1.1" enabled="1">
+  <parameter name="AUTO_INTERRUPTS_IRQS_INTERRUPTS_USED" value="0" />
+  <parameter name="AUTO_INTERRUPT_SOFT_INTERRUPTS_USED" value="0" />
+  <parameter name="AUTO_INTERRUPT_TIMER_INTERRUPTS_USED" value="0" />
+  <parameter name="BRANCH_PREDICTOR" value="1" />
+  <parameter name="BREAKPOINT_TRIGGERS" value="0" />
+  <parameter name="CSR_COUNTER" value="0" />
+  <parameter name="CSR_M_MANDATORY" value="1" />
+  <parameter name="CSR_M_TRAP" value="1" />
+  <parameter name="DEBUG_SUPPORT" value="0" />
+  <parameter name="EXTENSION_A" value="0" />
+  <parameter name="EXTENSION_C" value="0" />
+  <parameter name="EXTENSION_E" value="0" />
+  <parameter name="EXTENSION_M" value="1" />
+  <parameter name="EXTENSION_XH3BEXTM" value="0" />
+  <parameter name="EXTENSION_XH3IRQ" value="1" />
+  <parameter name="EXTENSION_XH3PMPM" value="0" />
+  <parameter name="EXTENSION_XH3POWER" value="0" />
+  <parameter name="EXTENSION_ZBA" value="1" />
+  <parameter name="EXTENSION_ZBB" value="1" />
+  <parameter name="EXTENSION_ZBC" value="1" />
+  <parameter name="EXTENSION_ZBKB" value="1" />
+  <parameter name="EXTENSION_ZBKX" value="1" />
+  <parameter name="EXTENSION_ZBS" value="1" />
+  <parameter name="EXTENSION_ZCB" value="0" />
+  <parameter name="EXTENSION_ZCLSD" value="0" />
+  <parameter name="EXTENSION_ZCMP" value="0" />
+  <parameter name="EXTENSION_ZIFENCEI" value="1" />
+  <parameter name="EXTENSION_ZILSD" value="0" />
+  <parameter name="FAST_BRANCHCMP" value="1" />
+  <parameter name="IRQ_PRIORITY_BITS" value="3" />
+  <parameter name="MCONFIGPTR_VAL" value="0" />
+  <parameter name="MTVEC_INIT" value="0" />
+  <parameter name="MTVEC_WMASK" value="4294967293" />
+  <parameter name="MULDIV_UNROLL" value="2" />
+  <parameter name="MULH_FAST" value="0" />
+  <parameter name="MUL_FAST" value="1" />
+  <parameter name="MUL_FASTER" value="0" />
+  <parameter name="MVENDORID_VAL" value="0" />
+  <parameter name="NUM_IRQS" value="8" />
+  <parameter name="PMP_GRAIN" value="0" />
+  <parameter name="PMP_MATCH_NAPOT" value="0" />
+  <parameter name="PMP_MATCH_TOR" value="0" />
+  <parameter name="PMP_REGIONS" value="0" />
+  <parameter name="REDUCED_BYPASS" value="0" />
+  <parameter name="RESET_REGFILE" value="0" />
+  <parameter name="RESET_VECTOR" value="0" />
+  <parameter name="U_MODE" value="0" />
+  <parameter name="W_ADDR" value="32" />
+  <parameter name="W_DATA" value="32" />
+ </module>
+ <module name="hazard3_sys_clk" kind="clock_source" version="25.1" enabled="1">
+  <parameter name="clockFrequency" value="50000000" />
+  <parameter name="clockFrequencyKnown" value="true" />
+  <parameter name="inputClockFrequency" value="0" />
+  <parameter name="resetSynchronousEdges" value="NONE" />
+ </module>
+ <module name="i_adapter" kind="ahb5_to_avalon_mm" version="1.0" enabled="1">
+  <parameter name="HEXOKAY_VALUE" value="1" />
+ </module>
+ <connection
+   kind="avalon"
+   version="25.1"
+   start="hazard3_core.d_ahb_master"
+   end="d_adapter.ahb5_in">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x0000" />
+  <parameter name="defaultConnection" value="false" />
+ </connection>
+ <connection
+   kind="avalon"
+   version="25.1"
+   start="hazard3_core.i_ahb_master"
+   end="i_adapter.ahb5_in">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x0000" />
+  <parameter name="defaultConnection" value="false" />
+ </connection>
+ <connection
+   kind="clock"
+   version="25.1"
+   start="hazard3_sys_clk.clk"
+   end="hazard3_core.clock" />
+ <connection
+   kind="clock"
+   version="25.1"
+   start="hazard3_sys_clk.clk"
+   end="d_adapter.clock" />
+ <connection
+   kind="clock"
+   version="25.1"
+   start="hazard3_sys_clk.clk"
+   end="i_adapter.clock" />
+ <connection
+   kind="conduit"
+   version="25.1"
+   start="d_adapter.ahb5_in_extras"
+   end="hazard3_core.d_ahb_extras">
+  <parameter name="endPort" value="" />
+  <parameter name="endPortLSB" value="0" />
+  <parameter name="startPort" value="" />
+  <parameter name="startPortLSB" value="0" />
+  <parameter name="width" value="0" />
+ </connection>
+ <connection
+   kind="conduit"
+   version="25.1"
+   start="i_adapter.ahb5_in_extras"
+   end="hazard3_core.i_ahb_extras">
+  <parameter name="endPort" value="" />
+  <parameter name="endPortLSB" value="0" />
+  <parameter name="startPort" value="" />
+  <parameter name="startPortLSB" value="0" />
+  <parameter name="width" value="0" />
+ </connection>
+ <connection
+   kind="reset"
+   version="25.1"
+   start="hazard3_sys_clk.clk_reset"
+   end="hazard3_core.reset" />
+ <connection
+   kind="reset"
+   version="25.1"
+   start="hazard3_sys_clk.clk_reset"
+   end="d_adapter.reset_ahb" />
+ <connection
+   kind="reset"
+   version="25.1"
+   start="hazard3_sys_clk.clk_reset"
+   end="i_adapter.reset_ahb" />
+ <interconnectRequirement for="$system" name="qsys_mm.clockCrossingAdapter" value="HANDSHAKE" />
+ <interconnectRequirement for="$system" name="qsys_mm.enableEccProtection" value="FALSE" />
+ <interconnectRequirement for="$system" name="qsys_mm.insertDefaultSlave" value="FALSE" />
+ <interconnectRequirement for="$system" name="qsys_mm.maxAdditionalLatency" value="1" />
+</system>
