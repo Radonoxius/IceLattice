@@ -229,15 +229,15 @@ pub unsafe fn swap<const REG: usize>(value: usize) -> usize {
 /// Example:
 /// ```rust
 /// xh3irq_operation!(read, MEIPRA);
-/// xh3irq_operation!(write, MEIEA, 1 << 16); // Also supports arguments if necessary
+/// xh3irq_operation!(write, MEIEA, 1 << 16); // Also supports extra arguments when necessary
 /// ```
 /// 
 /// Use this to control the `XH3IRQ`. Makes life easier
 #[macro_export]
 macro_rules! xh3irq_operation {
-    ($func:ident, $csr:ident $(, $arg:expr)* $(,)?) => {
+    ($func:ident, $reg:ident $(, $arg:expr)* $(,)?) => {
         $crate::xh3irq::$func::<{
-            $crate::xh3irq::Regs::$csr as usize
+            $crate::xh3irq::Regs::$reg as usize
         }>($($arg),*)
     };
 }
