@@ -2,8 +2,7 @@
 #![no_std]
 
 use core::ptr::{read_volatile, write_volatile};
-use hazard_firmware::xh3irq::{Xh3irqRegs, read_xh3irq_csr, write_xh3irq_csr};
-use hazard_firmware::{consts, xh3irq_reg, setup};
+use hazard_firmware::{consts, setup, xh3irq_operation};
 use riscv::interrupt::{enable, enable_interrupt};
 use riscv::register::{mcause, mepc, mie, misa, mimpid, mip, mstatus, mtval, mtvec};
 
@@ -15,8 +14,8 @@ fn main() -> ! {
 
 fn initialize() {
     unsafe {
-        write_xh3irq_csr::<{ xh3irq_reg!(MEIEA) }>(1 << 16);
-        write_xh3irq_csr::<{ xh3irq_reg!(MEIPRA) }>(7 << 17);
+        xh3irq_operation!(write, MEIEA, 1 << 16);
+        xh3irq_operation!(write, MEIPRA, 7 << 17);
 
         enable_interrupt(setup::Interrupts::MachineExternal);
         enable();
@@ -42,12 +41,12 @@ fn main_loop() -> ! {
             mtval::read(),
             mip::read().bits(),
             mimpid::read().bits(),
-            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIEA) }>() }, // hz3.meiea
-            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIPA) }>() }, // hz3.meipa
-            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIFA) }>() }, // hz3.meifa
-            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIPRA) }>() }, // hz3.meipra
-            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEINEXT) }>() }, // hz3.meinext
-            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEICONTEXT) }>() }, // hz3.meicontext
+            unsafe { xh3irq_operation!(read, MEIEA) }, // hz3.meiea
+            unsafe { xh3irq_operation!(read, MEIPA) }, // hz3.meipa
+            unsafe { xh3irq_operation!(read, MEIFA) }, // hz3.meifa
+            unsafe { xh3irq_operation!(read, MEIPRA) }, // hz3.meipra
+            unsafe { xh3irq_operation!(read, MEINEXT) }, // hz3.meinext
+            unsafe { xh3irq_operation!(read, MEICONTEXT) }, // hz3.meicontext
         ];
 
         unsafe {

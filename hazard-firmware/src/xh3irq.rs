@@ -1,6 +1,6 @@
 /// Control & Status registers of the `XH3IRQ` Interrupt Controller
 #[repr(usize)]
-pub enum Xh3irqRegs {
+pub enum Regs {
     /// External interrupt enable array. Contains a read-write bit for each external interrupt request: a 1 bit
     /// indicates that interrupt is currently enabled. At reset, all external interrupts are disabled.
     /// 
@@ -99,7 +99,7 @@ pub enum Xh3irqRegs {
     MEICONTEXT = 0xbe5
 }
 
-pub unsafe fn read_xh3irq_csr<const REG: usize>() -> usize {
+pub unsafe fn read<const REG: usize>() -> usize {
     let value;
 
     unsafe {
@@ -114,7 +114,7 @@ pub unsafe fn read_xh3irq_csr<const REG: usize>() -> usize {
     value
 }
 
-pub unsafe fn read_xh3irq_csr_window<const REG: usize>(index: usize) -> usize {
+pub unsafe fn read_window<const REG: usize>(index: usize) -> usize {
     const {
         assert!(
             REG >= 0xbe0 && REG <= 0xbe3,
@@ -143,7 +143,7 @@ pub unsafe fn read_xh3irq_csr_window<const REG: usize>(index: usize) -> usize {
     value
 }
 
-pub unsafe fn read_set_xh3irq_csr<const REG: usize>(value: usize) -> usize {
+pub unsafe fn read_set_bits<const REG: usize>(value: usize) -> usize {
     let old;
 
     unsafe {
@@ -159,7 +159,7 @@ pub unsafe fn read_set_xh3irq_csr<const REG: usize>(value: usize) -> usize {
     old
 }
 
-pub unsafe fn read_clear_xh3irq_csr<const REG: usize>(value: usize) -> usize {
+pub unsafe fn read_clear<const REG: usize>(value: usize) -> usize {
     let old;
 
     unsafe {
@@ -175,7 +175,7 @@ pub unsafe fn read_clear_xh3irq_csr<const REG: usize>(value: usize) -> usize {
     old
 }
 
-pub unsafe fn write_xh3irq_csr<const REG: usize>(value: usize) {
+pub unsafe fn write<const REG: usize>(value: usize) {
     unsafe {
         core::arch::asm!(
             "csrw {csr_address}, {value}",
@@ -186,7 +186,7 @@ pub unsafe fn write_xh3irq_csr<const REG: usize>(value: usize) {
     }
 }
 
-pub unsafe fn set_bits_xh3irq_csr<const REG: usize>(value: usize) {
+pub unsafe fn set_bits<const REG: usize>(value: usize) {
     unsafe {
         core::arch::asm!(
             "csrs {csr_address}, {value}",
@@ -197,7 +197,7 @@ pub unsafe fn set_bits_xh3irq_csr<const REG: usize>(value: usize) {
     }
 }
 
-pub unsafe fn clear_bits_xh3irq_csr<const REG: usize>(value: usize) {
+pub unsafe fn clear_bits<const REG: usize>(value: usize) {
     unsafe {
         core::arch::asm!(
             "csrc {csr_address}, {value}",
@@ -208,7 +208,7 @@ pub unsafe fn clear_bits_xh3irq_csr<const REG: usize>(value: usize) {
     }
 }
 
-pub unsafe fn swap_xh3irq_csr<const REG: usize>(value: usize) -> usize {
+pub unsafe fn swap<const REG: usize>(value: usize) -> usize {
     let old;
 
     unsafe {
@@ -224,18 +224,20 @@ pub unsafe fn swap_xh3irq_csr<const REG: usize>(value: usize) -> usize {
     old
 }
 
-/// Returns the address of the selected `XH3IRQ` csr register as `usize`
+/// Performs the specified operation on the selected `XH3IRQ` csr register
 /// 
 /// Example:
 /// ```rust
-/// read_xh3irq_csr::<{ xh3irq_reg!(MEIEA) }>()
+/// xh3irq_operation!(read, MEIPRA);
+/// xh3irq_operation!(write, MEIEA, 1 << 16); // Also supports arguments if necessary
 /// ```
 /// 
-/// Prefer this to provide the register argument for the `*_xh3irq_*` functions
-/// 
-/// **NOTE**: You need to import `Xh3irqRegs` to your current scope to enable
-/// lsp support for this macro
+/// Use this to control the `XH3IRQ`. Makes life easier
 #[macro_export]
-macro_rules! xh3irq_reg {
-    ($reg:ident) => { Xh3irqRegs::$reg as usize };
+macro_rules! xh3irq_operation {
+    ($func:ident, $csr:ident $(, $arg:expr)* $(,)?) => {
+        $crate::xh3irq::$func::<{
+            $crate::xh3irq::Regs::$csr as usize
+        }>($($arg),*)
+    };
 }
