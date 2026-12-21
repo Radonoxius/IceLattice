@@ -12,9 +12,10 @@ const LW_HPS_TO_FPGA_SPAN: usize = 0x0020_0000;
 const HZ3_BOOT_ROM_BASE: usize = 0x1_0000;
 const HZ3_BOOT_ROM_LEN: usize = 0x8000;
 
-const HZ3_MAIN_RESET_PIO_BASE: usize = 0x2_0000;
-const _HZ3_MAIN_RESET_PIO_LEN: usize = 0x10;
+const HZ3_RESET_PIO_BASE: usize = 0x2_0000;
+const _HZ3_RESET_PIO_LEN: usize = 0x10;
 
+/// Reads the firmware binary from the SD card, aka the disk
 pub(crate) fn read_firmware_from_disk() -> Result<Vec<u8>> {
     let mut bin: Vec<u8> = Vec::with_capacity(HZ3_BOOT_ROM_LEN);
 
@@ -43,6 +44,8 @@ pub(crate) fn read_firmware_from_disk() -> Result<Vec<u8>> {
     }
 }
 
+/// Maps the LWAXI Bus address range to the program's VM and retuns the
+/// starting address of the VMA
 pub(crate) fn map_lwaxi_bus() -> Result<usize> {
     unsafe {
         let devmem_fd = open(
@@ -68,6 +71,7 @@ pub(crate) fn map_lwaxi_bus() -> Result<usize> {
     }
 }
 
+/// Writes (or Flashes) the firmware binary to the Hazard core's "ROM"
 pub(crate) fn flash_firmware(bin: Vec<u8>, lwaxi_base: usize) -> Result<()> {
     unsafe {
         let lwaxi_base = lwaxi_base as *mut u8;
@@ -80,11 +84,13 @@ pub(crate) fn flash_firmware(bin: Vec<u8>, lwaxi_base: usize) -> Result<()> {
     Ok(())
 }
 
+/// Starts the Hazard3 core
 pub(crate) unsafe fn start_hazard_core(lwaxi_base: usize) {
     unsafe {
         let lwaxi_base = lwaxi_base as *mut u32;
-        let hz3_main_reset_datar = lwaxi_base.byte_add(HZ3_MAIN_RESET_PIO_BASE);
+        let hz3_reset_datar = lwaxi_base.byte_add(HZ3_RESET_PIO_BASE);
 
-        write_volatile(hz3_main_reset_datar, 0x1);
+        // Core reset is active low; Writing 1 releases the core from reset
+        write_volatile(hz3_reset_datar, 0x1);
     }
 }

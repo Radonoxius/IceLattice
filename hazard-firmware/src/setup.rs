@@ -1,4 +1,4 @@
-/// Machine-level interrupt cause numbers used by the Hazard3 core.
+/// Machine-level interrupt cause numbers supported by the Hazard3 core.
 ///
 /// Hazard3's external IRQ inputs raise machine-external interrupt cause 11;
 /// they do not receive separate RISC-V cause numbers.
@@ -11,7 +11,7 @@ pub enum Interrupts {
     MachineExternal = 11
 }
 
-/// Synchronous machine exception cause numbers recognized by this runtime.
+/// Synchronous machine exception cause numbers supported by the Hazard3 core.
 #[repr(usize)]
 #[riscv::pac_enum(unsafe ExceptionNumber)]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
