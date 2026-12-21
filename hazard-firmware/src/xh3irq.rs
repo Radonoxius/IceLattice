@@ -235,7 +235,7 @@ pub unsafe fn swap<const REG: usize>(value: usize) -> usize {
 /// //xh3irq_operation!(op, reg [, values...]) in general
 /// ```
 /// 
-/// **Supported Operation Types**: `read`, `write`, `set` & `clear`<br>
+/// **Supported Operation Types**: `read`, `write`, `swap`, `set` & `clear`<br>
 /// **Supported Registers**: `MEIEA`, `MEIPA`, `MEIFA`, `MEIPRA`, `MEINEXT` & `MEICONTEXT`
 #[macro_export]
 macro_rules! xh3irq_operation {
