@@ -224,15 +224,19 @@ pub unsafe fn swap<const REG: usize>(value: usize) -> usize {
     old
 }
 
-/// Performs the specified operation on the selected `XH3IRQ` csr register
+/// Performs the specified operation on the selected `XH3IRQ` csr register<br>
+/// Use this macro to control the `XH3IRQ`. Makes life easier
 /// 
-/// Example:
+/// ### Usage
 /// ```rust
 /// xh3irq_operation!(read, MEIPRA);
 /// xh3irq_operation!(write, MEIEA, 1 << 16); // Also supports extra arguments when necessary
+/// 
+/// //xh3irq_operation!(op, reg [, values...]) in general
 /// ```
 /// 
-/// Use this to control the `XH3IRQ`. Makes life easier
+/// **Supported Operation Types**: `read`, `write`, `set` & `clear`<br>
+/// **Supported Registers**: `MEIEA`, `MEIPA`, `MEIFA`, `MEIPRA`, `MEINEXT` & `MEICONTEXT`
 #[macro_export]
 macro_rules! xh3irq_operation {
     ($func:ident, $reg:ident $(, $arg:expr)* $(,)?) => {
