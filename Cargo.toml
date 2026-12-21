@@ -7,11 +7,6 @@ edition = "2024"
 resolver = "3"
 members = ["firmware-loader","hazard-firmware"]
 
-[profile.dev]
-opt-level = 0
-debug = "full"
-strip = "none"
-
 [profile.release]
 opt-level = 3
 lto = "fat"

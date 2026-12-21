@@ -227,7 +227,7 @@ pub unsafe fn swap<const REG: usize>(value: usize) -> usize {
 /// Performs the specified operation on the selected `XH3IRQ` csr register<br>
 /// Use this macro to control the `XH3IRQ`. Makes life easier
 /// 
-/// ### Usage
+/// ## Usage
 /// ```rust
 /// xh3irq_operation!(read, MEIPRA);
 /// xh3irq_operation!(write, MEIEA, 1 << 16); // Also supports extra arguments when necessary
