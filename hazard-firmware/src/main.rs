@@ -2,7 +2,8 @@
 #![no_std]
 
 use core::ptr::{read_volatile, write_volatile};
-use hazard_firmware::{consts, read_custom_csr, setup};
+use hazard_firmware::xh3irq::{Xh3irqRegs, read_xh3irq_csr, write_xh3irq_csr};
+use hazard_firmware::{consts, xh3irq_reg, setup};
 use riscv::interrupt::{enable, enable_interrupt};
 use riscv::register::{mcause, mepc, mie, misa, mimpid, mip, mstatus, mtval, mtvec};
 
@@ -14,20 +15,8 @@ fn main() -> ! {
 
 fn initialize() {
     unsafe {
-        // Enable IRQ0 in window 0.
-        core::arch::asm!(
-            "csrw 0xbe0, {value}",
-            value = in(reg) (1usize << 16),
-            options(nostack)
-        );
-
-        // With three implemented priority bits, priority 7 is encoded as
-        // 0b1110 in IRQ0's four-bit field at bits [19:16].
-        core::arch::asm!(
-            "csrw 0xbe3, {value}",
-            value = in(reg) (7usize << 17),
-            options(nostack)
-        );
+        write_xh3irq_csr::<{ xh3irq_reg!(MEIEA) }>(1 << 16);
+        write_xh3irq_csr::<{ xh3irq_reg!(MEIPRA) }>(7 << 17);
 
         enable_interrupt(setup::Interrupts::MachineExternal);
         enable();
@@ -53,12 +42,12 @@ fn main_loop() -> ! {
             mtval::read(),
             mip::read().bits(),
             mimpid::read().bits(),
-            read_custom_csr!("0xbe0"), // hz3.meiea
-            read_custom_csr!("0xbe1"), // hz3.meipa
-            read_custom_csr!("0xbe2"), // hz3.meifa
-            read_custom_csr!("0xbe3"), // hz3.meipra
-            read_custom_csr!("0xbe4"), // hz3.meinext
-            read_custom_csr!("0xbe5"), // hz3.meicontext
+            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIEA) }>() }, // hz3.meiea
+            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIPA) }>() }, // hz3.meipa
+            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIFA) }>() }, // hz3.meifa
+            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEIPRA) }>() }, // hz3.meipra
+            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEINEXT) }>() }, // hz3.meinext
+            unsafe { read_xh3irq_csr::<{ xh3irq_reg!(MEICONTEXT) }>() }, // hz3.meicontext
         ];
 
         unsafe {

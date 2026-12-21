@@ -8,5 +8,21 @@
 pub enum Interrupts {
     MachineSoft = 3,
     MachineTimer = 7,
-    MachineExternal = 11,
+    MachineExternal = 11
+}
+
+/// Synchronous machine exception cause numbers recognized by this runtime.
+#[repr(usize)]
+#[riscv::pac_enum(unsafe ExceptionNumber)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Exceptions {
+    InstructionAddressMisaligned = 0,
+    InstructionAccessFault = 1,
+    IllegalInstruction = 2,
+    Breakpoint = 3,
+    LoadAddressMisaligned = 4,
+    LoadAccessFault = 5,
+    StoreAddressMisaligned = 6,
+    StoreAccessFault = 7,
+    MachineEnvironmentCall = 11
 }

@@ -1,4 +1,4 @@
-use crate::setup::Interrupts;
+use crate::{setup::Interrupts, xh3irq::{Xh3irqRegs, read_xh3irq_csr}, xh3irq_reg};
 use core::ptr::{read_volatile, write_volatile};
 use crate::consts::{HZ3_CORE_SRAM_BASE, LED_CNTL_OUTR, SWITCH_CNTL_IN_IRQCLRR};
 
@@ -9,7 +9,7 @@ fn machine_external() {
         let marker = HZ3_CORE_SRAM_BASE.add(16);
         write_volatile(marker, read_volatile(marker).wrapping_add(1));
 
-        let active = crate::read_custom_csr!("0xbe4");
+        let active = read_xh3irq_csr::<{ xh3irq_reg!(MEIEA) }>();
         write_volatile(marker.add(1), active); // +0x44 (0x8044)
 
         if active & (1usize << 31) != 0 || ((active >> 2) & 0x1ff) != 0 {

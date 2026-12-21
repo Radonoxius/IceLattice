@@ -1,21 +1,11 @@
 #![no_std]
 
-pub mod consts;
-pub mod exceptions;
-pub mod irqs;
 pub mod setup;
+pub mod consts;
 
-#[macro_export]
-macro_rules! read_custom_csr {
-    ($csr:literal) => {{
-        let value: usize;
-        unsafe {
-            core::arch::asm!(
-                concat!("csrr {value}, ", $csr),
-                value = out(reg) value,
-                options(nomem, nostack)
-            );
-        }
-        value
-    }};
-}
+pub mod exceptions;
+
+pub mod irqs;
+pub mod xh3irq;
+
+pub mod heap;
