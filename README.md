@@ -28,8 +28,8 @@ After that, compile the firmware:
 cargo firmware
 ./scripts/firmware2bin.sh
 ```
-The script turns the compiled firmware into `icelattice-hz3.bin` for the ROM.
-Once generated, place this binary blob in `/lib/firmware` on the SD card.
+The script turns the compiled firmware into `hazard3.bin` for the ROM.
+Once generated, place this binary blob in `/lib/firmware/icelattice` on the SD card.
 
 Run the `firmware-loader` program on the board to flash the firmware onto the ROM and start the core.
 

@@ -41,6 +41,6 @@ fi
 head -c "$IMAGE_SIZE" /dev/zero | tr '\000' '\377' > "$work_dir/icelattice-hz3.bin"
 dd if="$work_dir/hazard3-main.bin" of="$work_dir/icelattice-hz3.bin" bs=4096 seek=0 conv=notrunc status=none
 
-mv "$work_dir/icelattice-hz3.bin" icelattice-hz3.bin
+mv "$work_dir/icelattice-hz3.bin" hazard3.bin
 
-echo "Wrote icelattice-hz3.bin (32 KiB; main @ 0x0000)"
+echo "Wrote hazard3.bin (32 KiB; main @ 0x0000)"

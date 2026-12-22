@@ -3,8 +3,8 @@ use std::{fs::OpenOptions, io::{Error, ErrorKind::InvalidInput, Read, Result}, p
 use libc::{MAP_FAILED, MAP_SHARED, O_RDWR, O_SYNC, PROT_READ, PROT_WRITE, c_char, mmap, off_t, open};
 use std::ptr::copy_nonoverlapping;
 
-pub(crate) const FIRMWARE_SEARCH_PATH: &str = "/lib/firmware";
-pub(crate) const FIRMWARE_BIN_NAME: &str = "icelattice-hz3.bin";
+pub(crate) const FIRMWARE_SEARCH_PATH: &str = "/lib/firmware/icelattice";
+pub(crate) const FIRMWARE_BIN_NAME: &str = "hazard3.bin";
 
 const LW_HPS_TO_FPGA_BASE: usize = 0xFF20_0000;
 const LW_HPS_TO_FPGA_SPAN: usize = 0x0020_0000;
