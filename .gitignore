@@ -10,7 +10,7 @@ fpga/qdb/
 fpga/tmp-clearbox/
 fpga/.qsys_edit/
 fpga/system/
-fpga/system.sopcinfo
+fpga/*.sopcinfo
 fpga/hps_isw_handoff/
 fpga/*.rpt
 fpga/*.summary

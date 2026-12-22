@@ -100,10 +100,13 @@ module icelattice(
 	inout 		     [7:0]		HPS_USB_DATA,
 	input 		          		HPS_USB_DIR,
 	input 		          		HPS_USB_NXT,
-	output		          		HPS_USB_STP
+	output		          		HPS_USB_STP,
+
+	//////////// GPIO, GPIO connect to GPIO Default //////////
+	inout 		    [35:0]		GPIO
 );
 
-    assign HEX0[6:0] = 7'b1111111;
+	assign HEX0[6:0] = 7'b1111111;
 	assign HEX1[6:0] = 7'b1111111;
 	assign HEX2[6:0] = 7'b1111111;
 	assign HEX3[6:0] = 7'b1111111;
@@ -117,7 +120,7 @@ module icelattice(
 	wire [31:0] main_reg_out;
 
 	system u0 (
-	  .clk_clk (CLOCK_50),
+	   .clk_clk (CLOCK_50),
 	   .led_pins_conduit       (LEDR),
       .memory_mem_a       (HPS_DDR3_ADDR),
       .memory_mem_ba      (HPS_DDR3_BA),
