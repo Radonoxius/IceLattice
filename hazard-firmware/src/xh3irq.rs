@@ -230,9 +230,9 @@ pub unsafe fn swap<const REG: usize>(value: usize) -> usize {
 /// ## Usage
 /// ```rust
 /// xh3irq_operation!(read, MEIPRA);
-/// xh3irq_operation!(write, MEIEA, 1 << 16); // Also supports extra arguments when necessary
+/// xh3irq_operation!(write, MEIEA, 1 << 16); // Also supports operation arguments when necessary
 /// 
-/// //xh3irq_operation!(op, reg [, values...]) in general
+/// //xh3irq_operation!(op, reg [, op-args...]) in general; see the op signature to know the args required
 /// ```
 /// 
 /// **Supported Operation Types**: `read`, `write`, `swap`, `set` & `clear`<br>

@@ -4,10 +4,12 @@ A Linux compatible ML-KEM accelerator design on Terasic DE10-Standard!
 # Hardware Requirement
 Terasic DE10-Standard board running our base Yocto Image with a custom Linux Kernel (7.3.9-stable).
 
+**NOTE: This project requires Terasic DE10-Standard board to work properly!**
+
 # FPGA Usage
 The FPGA is flashed by U-Boot before booting into Linux, automatically.
 
-You will need to use Quartus Lite 25.1 to create an RBF file (use PPx16 and enable Compression in settings) from your compiled SOF file.
+You will need to use Quartus Lite 25.1 to create an RBF (Raw Binary File) file (use Passive Parallel x16 and enable Compression in properties) from your compiled SOF (SRAM Object File) file.
 Rename the generated file **strictly** as `fpga.rbf` and copy it to the boot partition on the SD card that the board will use.
 
 If the RBF file doesnt exist or has a different name, the FPGA will **not** be flashed.
@@ -19,7 +21,7 @@ First compile the `firmware-loader` program:
 ```bash
 cargo firmware-loader
 ```
-Place the executable in `/home` (or anywhere suitable) on the SD card.
+Place the executable in `/root` (or anywhere suitable) on the SD card.
 
 After that, compile the firmware:
 ```bash
@@ -35,6 +37,7 @@ If the binary doesnt exist, has a different name, or is put in the wrong locatio
 
 # Build Requirements
 This project requires:
++ `Linux x86_64 Host/Development machine`
 + `rust via rustup` (armv7-unknown-linux-gnueabihf & riscv32im-unknown-none-elf targets)
 + `clang`
 + `lld`
@@ -43,7 +46,7 @@ This project requires:
 + `picocom`
 + Included Sysroot
 
-To work with the FPGA side, youll need to install Quartus Lite 25.1 (keep the defaults!).
+To compile the FPGA design, youll need to install Quartus Lite 25.1 (keep the defaults!).
 
 ### Building Rust kernel driver
 Youll need to download the required tools to compile the Linux Kernel with Rust support for the `arm` arch. Use the provided linux config and
@@ -55,5 +58,5 @@ Read the `Makefile` for further instructions.
 The sysroot for the board has been provided in this repo to make things easier
 for development. It was extracted from the Yocto Linux build (nodistro, full-cli image).
 
-Just extract `cortexa9t2hf-neon-sysroot.tar.xz` in /opt, on your **x86_64** development machine.
+Just extract `cortexa9t2hf-neon-sysroot.tar.xz` in /opt, on your development machine.
 Youre good to go after that!
