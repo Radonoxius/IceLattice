@@ -2,8 +2,10 @@
 
 KDIR ?= /lib/modules/`uname -r`/build
 
+.PHONY: default lsp-config clean overlay
+
 # Usage:
-# make KDIR=... [lsp-config | clean]
+# make KDIR=... [lsp-config | overlay | clean]
 
 # Compile the driver (default command)
 default:
@@ -16,3 +18,7 @@ lsp-config:
 # Remove all compiled artefacts
 clean:
 	$(MAKE) -C $(KDIR) M=$$PWD LLVM=1 ARCH=arm clean
+
+# Compile the DT overlay
+overlay: overlay.dts
+	@dtc -@ -I dts -O dtb -o overlay.dtbo overlay.dts

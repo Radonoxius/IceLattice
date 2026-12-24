@@ -1,0 +1,13 @@
+/dts-v1/;
+/plugin/;
+
+&{/soc/base_fpga_region} {
+    ranges;
+    
+    hazard3@ff210000 {
+        compatible = "radon.ix,icelattice";
+
+        reg = <0xff210000 0x8000>, <0xff220000 0x10>;
+        reg-names = "rom", "reset_n_pio";
+    };
+};
