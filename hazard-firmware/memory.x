@@ -12,7 +12,7 @@ REGION_ALIAS("REGION_HEAP",   RAM);
 REGION_ALIAS("REGION_STACK",  RAM);
 
 _stext           = ORIGIN(FLASH);
-_heap_size       = 2K;
+_heap_size       = 4K;
 _max_hart_id     = 0;
 _hart_stack_size = 16K;
 _stack_start     = ORIGIN(RAM) + LENGTH(RAM);

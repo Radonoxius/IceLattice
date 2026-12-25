@@ -2,9 +2,8 @@
 #![no_std]
 
 use core::ptr::{read_volatile, write_volatile};
-use hazard_firmware::{consts, setup, xh3irq_operation};
+use hazard_firmware::{consts::LED_CNTL_OUTR, mem::heap::user_heap_start, setup, xh3irq_operation};
 use riscv::interrupt::{enable, enable_interrupt};
-use riscv::register::{mcause, mepc, mie, misa, mimpid, mip, mstatus, mtval, mtvec};
 
 #[riscv_rt::entry]
 fn main() -> ! {
@@ -15,7 +14,7 @@ fn main() -> ! {
 fn initialize() {
     unsafe {
         xh3irq_operation!(write, MEIEA, 1 << 16);
-        xh3irq_operation!(write, MEIPRA, 7 << 17);
+        xh3irq_operation!(write, MEIPRA, 0b1110 << 16);
 
         enable_interrupt(setup::Interrupts::MachineExternal);
         enable();
@@ -23,37 +22,17 @@ fn initialize() {
 }
 
 fn main_loop() -> ! {
-    let dump_base = consts::HZ3_CORE_SRAM_BASE;
-    let mut loop_count = 0usize;
-
     loop {
-        loop_count = loop_count.wrapping_add(1);
-        let switches = unsafe { read_volatile(consts::SWITCH_CNTL_IN_IRQCLRR) };
-
-        let regs: [usize; 16] = [
-            loop_count,
-            mstatus::read().bits(),
-            misa::read().bits(),
-            mie::read().bits(),
-            mtvec::read().bits(),
-            mepc::read(),
-            mcause::read().bits(),
-            mtval::read(),
-            mip::read().bits(),
-            mimpid::read().bits(),
-            unsafe { xh3irq_operation!(read, MEIEA) }, // hz3.meiea
-            unsafe { xh3irq_operation!(read, MEIPA) }, // hz3.meipa
-            unsafe { xh3irq_operation!(read, MEIFA) }, // hz3.meifa
-            unsafe { xh3irq_operation!(read, MEIPRA) }, // hz3.meipra
-            unsafe { xh3irq_operation!(read, MEINEXT) }, // hz3.meinext
-            unsafe { xh3irq_operation!(read, MEICONTEXT) }, // hz3.meicontext
-        ];
-
         unsafe {
-            for (index, &value) in regs.iter().enumerate() {
-                write_volatile(dump_base.add(index), value);
+            let heap_counter = user_heap_start() as *mut usize;
+            for i in 0..100_000 {
+                write_volatile(
+                    heap_counter,
+                    read_volatile(heap_counter) + i
+                );
             }
-            write_volatile(dump_base.add(18), switches);
+
+            write_volatile(LED_CNTL_OUTR, read_volatile(heap_counter));
         }
     }
 }
