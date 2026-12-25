@@ -1,4 +1,4 @@
-use crate::mem::{HEAP_SIZE, USER_HEAP_SIZE, SYSTEM_HEAP_SIZE, allocator::TinyPageAllocator};
+use crate::mem::{HEAP_SIZE, USER_HEAP_SIZE, SYSTEM_HEAP_SIZE};
 
 pub(in super) fn __heap_start() -> usize {
     riscv_rt::heap_start() as usize
@@ -9,7 +9,7 @@ pub(in super) fn __heap_end() -> usize {
 }
 
 pub(crate) fn sys_heap_start() -> usize {
-    __heap_start() + size_of::<TinyPageAllocator>()
+    __heap_start()
 }
 
 pub(crate) fn sys_heap_end() -> usize {
