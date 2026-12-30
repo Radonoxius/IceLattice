@@ -4,6 +4,12 @@ MEMORY
   FLASH : ORIGIN = 0x00000000, LENGTH = 32K
 }
 
+SECTIONS {
+  .heap_align (NOLOAD) : { . = ALIGN(1024); } > REGION_HEAP
+} INSERT AFTER .uninit;
+
+ASSERT(__sheap % 1024 == 0, "heap not 1KiB aligned");
+
 REGION_ALIAS("REGION_TEXT",   FLASH);
 REGION_ALIAS("REGION_RODATA", FLASH);
 REGION_ALIAS("REGION_DATA",   RAM);
@@ -12,9 +18,9 @@ REGION_ALIAS("REGION_HEAP",   RAM);
 REGION_ALIAS("REGION_STACK",  RAM);
 
 _stext           = ORIGIN(FLASH);
-_heap_size       = 4K;
+_heap_size       = 6K;
 _max_hart_id     = 0;
-_hart_stack_size = 16K;
+_hart_stack_size = 14K;
 _stack_start     = ORIGIN(RAM) + LENGTH(RAM);
 
 /* Slots with no #[core_interrupt] IRQ handlers fall back to the default handler */

@@ -2,7 +2,7 @@
 #![no_std]
 
 use core::ptr::{read_volatile, write_volatile};
-use hazard_firmware::{consts::LED_CNTL_OUTR, mem::heap::user_heap_start, setup, xh3irq_operation};
+use hazard_firmware::{consts::LED_CNTL_OUTR, setup, xh3irq_operation};
 use riscv::interrupt::{enable, enable_interrupt};
 
 #[riscv_rt::entry]
@@ -24,15 +24,17 @@ fn initialize() {
 fn main_loop() -> ! {
     loop {
         unsafe {
-            let heap_counter = user_heap_start() as *mut usize;
+            let mut xyz: usize = 0;
+            let stack_counter = &mut xyz as *mut usize;
+
             for i in 0..100_000 {
                 write_volatile(
-                    heap_counter,
-                    read_volatile(heap_counter) + i
+                    stack_counter,
+                    read_volatile(stack_counter) + i
                 );
             }
 
-            write_volatile(LED_CNTL_OUTR, read_volatile(heap_counter));
+            write_volatile(LED_CNTL_OUTR, read_volatile(stack_counter));
         }
     }
 }
