@@ -247,7 +247,7 @@
   <parameter name="F2SCLK_SDRAMCLK_FREQ" value="0" />
   <parameter name="F2SCLK_WARMRST_Enable" value="false" />
   <parameter name="F2SDRAM_Type" value="AXI-3" />
-  <parameter name="F2SDRAM_Width" value="64" />
+  <parameter name="F2SDRAM_Width" value="32" />
   <parameter name="F2SINTERRUPT_Enable" value="false" />
   <parameter name="F2S_Width" value="0" />
   <parameter name="FIX_READ_LATENCY" value="8" />
@@ -287,7 +287,7 @@
   <parameter name="FPGA_PERIPHERAL_OUTPUT_CLOCK_FREQ_SPIM1_SCLK_OUT" value="100" />
   <parameter name="GPIO_Enable">No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No,No</parameter>
   <parameter name="GP_Enable" value="false" />
-  <parameter name="H2F_AXI_CLOCK_FREQ" value="100" />
+  <parameter name="H2F_AXI_CLOCK_FREQ" value="50000000" />
   <parameter name="H2F_CTI_CLOCK_FREQ" value="100" />
   <parameter name="H2F_DEBUG_APB_CLOCK_FREQ" value="100" />
   <parameter name="H2F_LW_AXI_CLOCK_FREQ" value="50000000" />
@@ -508,7 +508,7 @@
   <parameter name="S2FINTERRUPT_UART_Enable" value="false" />
   <parameter name="S2FINTERRUPT_USB_Enable" value="false" />
   <parameter name="S2FINTERRUPT_WATCHDOG_Enable" value="false" />
-  <parameter name="S2F_Width" value="0" />
+  <parameter name="S2F_Width" value="3" />
   <parameter name="SDIO_Mode" value="N/A" />
   <parameter name="SDIO_PinMuxing" value="Unused" />
   <parameter name="SEQUENCER_TYPE" value="NIOS" />
@@ -673,14 +673,14 @@
   <parameter name="AUTO_CLK_CLOCK_DOMAIN" value="4" />
   <parameter name="AUTO_CLK_CLOCK_RATE" value="50000000" />
   <parameter name="AUTO_CLK_RESET_DOMAIN" value="4" />
-  <parameter name="AUTO_DATA_BUS_ADDRESS_MAP"><![CDATA[<address-map><slave name='hz3_rom.s1' start='0x0' end='0x8000' /><slave name='hz3_ram.s1' start='0x8000' end='0x10000' /><slave name='led_controller.avalon_slave_0' start='0x18140' end='0x18144' /><slave name='switch_controller.avalon_slave_0' start='0x18144' end='0x18148' /></address-map>]]></parameter>
-  <parameter name="AUTO_DATA_BUS_ADDRESS_WIDTH" value="AddressWidth = 17" />
+  <parameter name="AUTO_DATA_BUS_ADDRESS_MAP"><![CDATA[<address-map><slave name='hz3_rom.s1' start='0x0' end='0x8000' /><slave name='hz3_ram.s1' start='0x200000' end='0x208000' /><slave name='led_controller.avalon_slave_0' start='0x400000' end='0x400004' /><slave name='switch_controller.avalon_slave_0' start='0x401000' end='0x401004' /></address-map>]]></parameter>
+  <parameter name="AUTO_DATA_BUS_ADDRESS_WIDTH" value="AddressWidth = 23" />
   <parameter name="AUTO_DEVICE" value="5CSXFC6D6F31C6" />
   <parameter name="AUTO_DEVICE_FAMILY" value="Cyclone V" />
   <parameter name="AUTO_DEVICE_SPEEDGRADE" value="6_H6" />
   <parameter name="AUTO_GENERATION_ID" value="0" />
-  <parameter name="AUTO_INSTR_BUS_ADDRESS_MAP"><![CDATA[<address-map><slave name='hz3_rom.s2' start='0x0' end='0x8000' /><slave name='hz3_ram.s2' start='0x8000' end='0x10000' /></address-map>]]></parameter>
-  <parameter name="AUTO_INSTR_BUS_ADDRESS_WIDTH" value="AddressWidth = 16" />
+  <parameter name="AUTO_INSTR_BUS_ADDRESS_MAP"><![CDATA[<address-map><slave name='hz3_rom.s2' start='0x0' end='0x8000' /><slave name='hz3_ram.s2' start='0x200000' end='0x208000' /></address-map>]]></parameter>
+  <parameter name="AUTO_INSTR_BUS_ADDRESS_WIDTH" value="AddressWidth = 22" />
   <parameter name="AUTO_INTERRUPTS_IRQS_INTERRUPTS_USED" value="1" />
   <parameter name="AUTO_INTERRUPT_SOFT_INTERRUPTS_USED" value="0" />
   <parameter name="AUTO_INTERRUPT_TIMER_INTERRUPTS_USED" value="0" />
@@ -1000,7 +1000,7 @@
    start="hz3_mcu.data_bus"
    end="switch_controller.avalon_slave_0">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00018144" />
+  <parameter name="baseAddress" value="0x00401000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -1009,7 +1009,7 @@
    start="hz3_mcu.data_bus"
    end="led_controller.avalon_slave_0">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00018140" />
+  <parameter name="baseAddress" value="0x00400000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -1027,7 +1027,25 @@
    start="hz3_mcu.data_bus"
    end="hz3_ram.s1">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x8000" />
+  <parameter name="baseAddress" value="0x00200000" />
+  <parameter name="defaultConnection" value="false" />
+ </connection>
+ <connection
+   kind="avalon"
+   version="25.1"
+   start="hps.h2f_axi_master"
+   end="hz3_rom.s1">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x0000" />
+  <parameter name="defaultConnection" value="false" />
+ </connection>
+ <connection
+   kind="avalon"
+   version="25.1"
+   start="hps.h2f_axi_master"
+   end="hz3_ram.s1">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x00200000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -1036,7 +1054,7 @@
    start="hps.h2f_lw_axi_master"
    end="led_controller.avalon_slave_0">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x0000" />
+  <parameter name="baseAddress" value="0x00040000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -1045,16 +1063,7 @@
    start="hps.h2f_lw_axi_master"
    end="switch_controller.avalon_slave_0">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x0004" />
-  <parameter name="defaultConnection" value="false" />
- </connection>
- <connection
-   kind="avalon"
-   version="25.1"
-   start="hps.h2f_lw_axi_master"
-   end="hz3_rom.s1">
-  <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00010000" />
+  <parameter name="baseAddress" value="0x00041000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -1063,7 +1072,7 @@
    start="hps.h2f_lw_axi_master"
    end="hz3_reset_reg.s1">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00020000" />
+  <parameter name="baseAddress" value="0x0000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -1081,7 +1090,7 @@
    start="hz3_mcu.instr_bus"
    end="hz3_ram.s2">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x8000" />
+  <parameter name="baseAddress" value="0x00200000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection kind="clock" version="25.1" start="sys_clk.clk" end="pll.refclk" />
@@ -1114,6 +1123,11 @@
    version="25.1"
    start="pll.outclk0"
    end="hps.f2h_sdram0_clock" />
+ <connection
+   kind="clock"
+   version="25.1"
+   start="pll.outclk0"
+   end="hps.h2f_axi_clock" />
  <connection
    kind="clock"
    version="25.1"
