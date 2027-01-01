@@ -1,4 +1,4 @@
-use crate::heap::{MemPageSize::SZ_128, allocator::MemPageSize};
+use crate::heap::{MemPageSize::SZ_128, allocator::MemPageSize, utils::{__heap_start, _heap_size}};
 
 pub(self) mod utils;
 pub mod allocator;
@@ -18,3 +18,10 @@ pub(self) const LOG2_SMALLEST_PAGE_SIZE: usize = SZ_128.as_size_in_bytes().trail
 pub(self) const USER_PAGE_TABLE_LEN: usize = USER_HEAP_SIZE >> LOG2_SMALLEST_PAGE_SIZE;
 /// Represents the number of page table entries required to address the system heap
 pub(self) const SYSTEM_PAGE_TABLE_LEN: usize = SYSTEM_HEAP_SIZE >> LOG2_SMALLEST_PAGE_SIZE;
+
+/// Returns true **at runtime** if the machine heap configuration matches with
+/// the `heap` module settings
+pub fn is_heap_config_correct() -> bool {
+    HEAP_SIZE == &raw const _heap_size as usize &&
+    __heap_start() % 1024 == 0
+}

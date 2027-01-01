@@ -11,13 +11,16 @@ use utils::{
     start_hazard_core
 };
 
+use crate::utils::map_axi_bus;
+
 fn main() -> Result<()> {
     println!("Reading firmware from: {FIRMWARE_SEARCH_PATH}/{FIRMWARE_BIN_NAME}");
     let bin = read_firmware_from_disk()?;
 
     let lwaxi_base_addr = map_lwaxi_bus()?;
+    let axi_base_addr = map_axi_bus()?;
 
-    flash_firmware(bin, lwaxi_base_addr)?;
+    flash_firmware(bin, axi_base_addr)?;
     println!("Finished flashing firmware!");
 
     unsafe {

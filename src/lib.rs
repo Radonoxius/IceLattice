@@ -5,8 +5,8 @@ use libc::{MAP_FAILED, MAP_SHARED, O_RDWR, O_SYNC, PROT_READ, PROT_WRITE, c_char
 pub const LW_HPS_TO_FPGA_BASE: usize = 0xFF20_0000;
 pub const LW_HPS_TO_FPGA_SPAN: usize = 0x0020_0000;
 
-pub const SWITCH_IN_REGISTER_OFFSET: usize = 0x4;
-pub const LED_OUT_REGISTER_OFFSET: usize = 0x0;
+pub const LED_OUT_REGISTER_OFFSET: usize = 0x4_0000;
+pub const SWITCH_IN_REGISTER_OFFSET: usize = 0x4_1000;
 
 /// Maps the LWAXI Bus address range to the program's VM and retuns the
 /// starting address of the VMA

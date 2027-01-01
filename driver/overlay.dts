@@ -4,10 +4,13 @@
 &{/soc/base_fpga_region} {
     ranges;
     
-    hazard3@ff210000 {
+    hazard3@c0000000 {
         compatible = "radon.ix,icelattice";
 
-        reg = <0xff210000 0x8000>, <0xff220000 0x10>;
-        reg-names = "rom", "reset_n_pio";
+        reg = <0xc0000000 0x8000>,
+              <0xc0200000 0x8000>,
+              <0xff200000 0x10>;
+              
+        reg-names = "rom", "ram", "reset_n_pio";
     };
 };

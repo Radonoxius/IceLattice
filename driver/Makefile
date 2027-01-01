@@ -21,4 +21,4 @@ clean:
 
 # Compile the DT overlay
 overlay: overlay.dts
-	@dtc -@ -I dts -O dtb -o overlay.dtbo overlay.dts
+	dtc -@ -I dts -O dtb -o overlay.dtbo overlay.dts

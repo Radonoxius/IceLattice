@@ -4,10 +4,10 @@ use std::ptr::{read_volatile, write_volatile};
 use icelattice::{LED_OUT_REGISTER_OFFSET, SWITCH_IN_REGISTER_OFFSET, map_lwaxi_bus};
 
 fn main() -> Result<()> {
-    let base = map_lwaxi_bus()?;
+    let lwaxi_base = map_lwaxi_bus()?;
     
     unsafe {
-        let base = base as *mut u32;
+        let base = lwaxi_base as *mut u32;
 
         let switch_inr = base.byte_add(SWITCH_IN_REGISTER_OFFSET);
         let led_outr = base.byte_add(LED_OUT_REGISTER_OFFSET);

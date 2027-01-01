@@ -33,12 +33,5 @@ pub(super) fn user_heap_end() -> usize {
 }
 
 unsafe extern "C" {
-    static _heap_size: u8;
-}
-
-/// Returns true **at runtime** if the machine heap configuration matches with
-/// the `heap` module settings
-pub(super) fn is_heap_config_correct() -> bool {
-    HEAP_SIZE == &raw const _heap_size as usize &&
-    __heap_start() % 1024 == 0
+    pub(super) static _heap_size: u8;
 }
