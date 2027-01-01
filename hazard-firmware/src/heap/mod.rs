@@ -1,6 +1,6 @@
-use crate::mem::{MemPageSize::SZ_128, allocator::MemPageSize};
+use crate::heap::{MemPageSize::SZ_128, allocator::MemPageSize};
 
-pub(self) mod heap;
+pub(self) mod utils;
 pub mod allocator;
 
 /// Represents the size of the total available heap

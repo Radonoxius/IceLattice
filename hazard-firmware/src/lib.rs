@@ -7,4 +7,4 @@ pub mod irqs;
 pub mod xh3irq;
 pub mod exceptions;
 
-pub mod mem;
+pub mod heap;

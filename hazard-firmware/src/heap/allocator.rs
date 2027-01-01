@@ -1,6 +1,6 @@
 use core::{alloc::GlobalAlloc, cell::UnsafeCell, marker::PhantomPinned, pin::Pin, ptr::{null, null_mut}};
 
-use crate::mem::{SYSTEM_HEAP_SIZE, SYSTEM_PAGE_TABLE_LEN, USER_PAGE_TABLE_LEN, allocator::{AllocatorMode::User, MemPageSize::{SZ_128, SZ_256, SZ_512, SZ_1024}}, heap::{is_heap_config_correct, sys_heap_start, user_heap_start}};
+use crate::heap::{SYSTEM_HEAP_SIZE, SYSTEM_PAGE_TABLE_LEN, USER_PAGE_TABLE_LEN, allocator::{AllocatorMode::User, MemPageSize::{SZ_128, SZ_256, SZ_512, SZ_1024}}, utils::{is_heap_config_correct, sys_heap_start, user_heap_start}};
 
 //pub(crate) static mut ALLOCATOR: Pin<&'static mut TinyPageAllocator> = todo!();
 

@@ -1,4 +1,4 @@
-use crate::mem::{HEAP_SIZE, USER_HEAP_SIZE, SYSTEM_HEAP_SIZE};
+use crate::heap::{HEAP_SIZE, USER_HEAP_SIZE, SYSTEM_HEAP_SIZE};
 
 /// Returns the starting physical address of the heap zone
 pub(super) fn __heap_start() -> usize {
